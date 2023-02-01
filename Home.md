@@ -117,3 +117,51 @@ lrwxrwxrwx 1 thomarob uib   16 May  4  2022 latest -> versions/2021.12
 ```
 
 ## Configure it to use a specific CernVM-FS repository
+To get access to a specific CernVM-FS repository a file `repos.cfg` and some config files for CernVM-FS are necessary.
+
+### The repository config file `repos.cfg`
+Place the file `repos.cfg` in the same directory as `eessi_container.sh`. An example `repos.cfg` for the NESSI/2022.11 repository is shown below (replace `FULL_PATH_TO_PR216` with the full path to the directory `PR216`, see step https://github.com/NorESSI/software-layer/wiki/Home/_edit#get-the-script)
+```
+[nessi.no-2022.11]
+repo_name = pilot.nessi.no
+repo_version = 2022.11
+config_bundle = FULL_PATH_TO_PR216/nessi.no-2022.11-cfg_files.tgz
+config_map = { "nessi.no/pilot.nessi.no.pub":"/etc/cvmfs/keys/nessi.no/pilot.nessi.no.pub", "default.local":"/etc/cvmfs/default.local", "nessi.no.conf":"/etc/cvmfs/domain.d/nessi.no.conf"}
+container = docker://ghcr.io/eessi/build-node:debian10
+```
+The config bundle (option `config_bundle`) contains the files that are mapped into the container to make the repository available. After storing the config bundle into the given directory, you get (read-only) access to the repository with the command
+```
+eessi_container.sh --repository nessi.no-2022.11
+```
+
+and read & write access with the command
+```
+eessi_container.sh --repository nessi.no-2022.11 --access rw
+```
+Source the init file
+```
+Singularity> source /cvmfs/pilot.nessi.no/latest/init/bash
+Found EESSI pilot repo @ /cvmfs/pilot.nessi.no/versions/2022.11!
+Using x86_64/intel/skylake_avx512 as software subdirectory.
+Using /cvmfs/pilot.nessi.no/versions/2022.11/software/linux/x86_64/intel/skylake_avx512/modules/all as the directory to be added to MODULEPATH.
+Found Lmod configuration file at /cvmfs/pilot.nessi.no/versions/2022.11/software/linux/x86_64/intel/skylake_avx512/.lmod/lmodrc.lua
+Initializing Lmod...
+Prepending /cvmfs/pilot.nessi.no/versions/2022.11/software/linux/x86_64/intel/skylake_avx512/modules/all to $MODULEPATH...
+Environment set up to use EESSI pilot software stack, have fun!
+[EESSI pilot 2022.11] $
+```
+## Building for an EESSI stack
+You need to source `configure_easybuild` of the software-layer repo. To get access to this just run the following commands:
+```
+eessi_container.sh --repository nessi.no-2022.11 --access rw
+...
+Singularity> source /cvmfs/pilot.nessi.no/latest/init/bash
+...
+[EESSI pilot 2022.11] $ git clone https://github.com/EESSI/software-layer
+...
+[EESSI pilot 2022.11] $ cd software-layer
+[EESSI pilot 2022.11] $ source configure_easybuild
+[EESSI pilot 2022.11] $ module load EasyBuild
+[EESSI pilot 2022.11] $ eb --show-config
+```
+
