@@ -89,7 +89,7 @@ touch: cannot touch '/cvmfs/pilot.eessi-hpc.org/foo': Function not implemented
 
 ## Simple run (get access to EESSI pilot, read & write mode)
 ```
-eessi_container.sh
+eessi_container.sh --access rw
 ```
 After a number of messages shows a prompt: `Singularity>` or `Apptainer>`. Source the EESSI pilot init script and wait until the EESSI prompt is shown.
 ```
