@@ -17,7 +17,7 @@ ssh -i ~/.ssh/id_gh_nessi -T git@github.com
 ```
 _You should be asked to type in the passphrase of the key. If the test is successful you should see something like:_
 ```
-Hi trz42! You've successfully authenticated, but GitHub does not provide shell access.
+Hi YOUR_GH_ACCOUNT! You've successfully authenticated, but GitHub does not provide shell access.
 ```
 
 # Setting up an SSH agent
@@ -38,7 +38,7 @@ ssh -T git@github.com -i ~/.ssh/id_gh_nessi
 ```
 Should show something like below without asking for the passphrase.
 ```
-Hi trz42! You've successfully authenticated, but GitHub does not provide shell access.
+Hi YOUR_GH_ACCOUNT! You've successfully authenticated, but GitHub does not provide shell access.
 ```
 
 # One more step to easily integrate with GitHub & git commands
