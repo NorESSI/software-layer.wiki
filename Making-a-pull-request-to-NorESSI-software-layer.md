@@ -35,9 +35,9 @@ origin	git@gh-nessi:YOUR_GH_ACCOUNT/software-layer (fetch)
 origin	git@gh-nessi:YOUR_GH_ACCOUNT/software-layer (push)
 ```
 
-Change the name of the remote to make more clear that it is your fork
+Change the name of the remote to make more clear that it is your fork (`YOUR_REMOTE` below could be identical to your GitHub account name `YOUR_GH_ACCOUNT`)
 ```bash
-git remote rename origin YOUR_GH_ACCOUNT
+git remote rename origin YOUR_REMOTE
 ```
 
 Add a remote for the target repository `NorESSI/software-layer`
@@ -53,8 +53,8 @@ This should print something like
 ```
 NorESSI	git@gh-nessi:NorESSI/software-layer (fetch)
 NorESSI	git@gh-nessi:NorESSI/software-layer (push)
-YOUR_GH_ACCOUNT	git@gh-nessi:YOUR_GH_ACCOUNT/software-layer (fetch)
-YOUR_GH_ACCOUNT	git@gh-nessi:YOUR_GH_ACCOUNT/software-layer (push)
+YOUR_REMOTE	git@gh-nessi:YOUR_GH_ACCOUNT/software-layer (fetch)
+YOUR_REMOTE	git@gh-nessi:YOUR_GH_ACCOUNT/software-layer (push)
 ```
 
 Now fetch contents of the NorESSI remote
@@ -102,7 +102,7 @@ git branch -vv
 ```
 Should print something like
 ```
-* main                                   d7446ab [YOUR_GH_ACCOUNT/main] Merge pull request #215 from trz42/enhancement/single_src_for_defaults
+* main                                   d7446ab [YOUR_REMOTE/main] Merge pull request #215 from trz42/enhancement/single_src_for_defaults
   nessi.no-2022.11-foss-2022a-GCC-11.2.0 32aa711 [NorESSI/nessi.no-2022.11-dev] fix RUN_QUIET setting
 ```
 
@@ -164,7 +164,7 @@ Should print something like
 
 Push changes to your fork (important to not pushing it directly to NorESSI/software-layer)
 ```bash
-git push YOUR_GH_ACCOUNT nessi.no-2022.11-GCC-11.2.0
+git push YOUR_REMOTE nessi.no-2022.11-GCC-11.2.0
 ```
 Should print something like
 ```
@@ -179,7 +179,7 @@ remote:
 remote: Create a pull request for 'nessi.no-2022.11-GCC-11.2.0' on GitHub by visiting:
 remote:      https://github.com/YOUR_GH_ACCOUNT/software-layer/pull/new/nessi.no-2022.11-GCC-11.2.0
 remote:
-To gh-nessi:trz42/software-layer
+To gh-nessi:YOUR_GH_ACCOUNT/software-layer
  * [new branch]      nessi.no-2022.11-GCC-11.2.0 -> nessi.no-2022.11-GCC-11.2.0
 ```
 # 5. Create a pull request to branch `nessi.no-2022.11-dev` of the `NorESSI/software-layer` repository
