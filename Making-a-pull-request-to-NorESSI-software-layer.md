@@ -191,6 +191,6 @@ To gh-nessi:YOUR_GH_ACCOUNT/software-layer
 - (2nd highlighted area) Add a meaningful title, e.g., "Add GCC/11.2.0 to NESSI/2022.11" or "Add _package/version_ with _toolchain_ to NESSI/2022.11"
 - (3rd highlighted area) A short comment might be useful.
 - It might be good to scroll down and verify that the pull request contains the changes (see `files`).
+- (4th highlighted area) Change to 'Create pull request' and click the button.
 - A complete example pull request might look like the screenshot below
 ![Opening a pull request. Changed where areas were highlighted.](https://github.com/NorESSI/software-layer/wiki/images/open_pull_request_changed.png)
-- (4th highlighted area) Change to 'Create pull request' and click the button.
