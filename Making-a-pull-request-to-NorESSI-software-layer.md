@@ -7,7 +7,7 @@ This page describes how to add software to the NESSI/2022.11 software stack. Ove
 
 # Set up directory (local `git` repository)
 
-We assume that you have forked EESSI/software-layer and followed the steps to [set up SSH-based access to GitHub](foo). In the example, we name our working directory `foss-2022a`. Any name will do. In the commands, replace `YOUR_GH_ACCOUNT` with you actual GitHub account.
+We assume that you have forked EESSI/software-layer and followed the steps to [set up SSH-based access to GitHub](https://github.com/NorESSI/software-layer/wiki/Setting-up-SSH-based-access-to-GitHub). In the example, we name our working directory `foss-2022a`. Any name will do. In the commands, replace `YOUR_GH_ACCOUNT` with you actual GitHub account.
 
 Run
 ```bash
@@ -82,3 +82,96 @@ Branch 'nessi.no-2022.11-foss-2022a-GCC-11.2.0' set up to track remote branch 'n
 _Note 1, while you can freely chose a name for the first argument (e.g., nessi.no-2022.11-foss-2022a-GCC-11.2.0), it might be good if it denotes the target repository (nessi.no-2022.11), the tool chain (foss-2022a) and the software to be added (GCC-11.2.0) ... exact naming should follow some agreed conventions to understand easily what the intention of the pull request will be._
 
 _Note 2, the second argument is fixed (as of now)._
+
+Show overview of branches
+```bash
+git branch
+```
+Should print (`*` denotes the state of the directory, i.e., which branch it refers to)
+```
+* main
+  nessi.no-2022.11-foss-2022a-GCC-11.2.0
+```
+
+Show more detailed information about branches
+```
+git branch -vv
+```
+Should print something like
+```
+* main                                   d7446ab [YOUR_GH_ACCOUNT/main] Merge pull request #215 from trz42/enhancement/single_src_for_defaults
+  nessi.no-2022.11-foss-2022a-GCC-11.2.0 32aa711 [NorESSI/nessi.no-2022.11-dev] fix RUN_QUIET setting
+```
+
+Checkout the branch you created for your changes
+```bash
+git checkout nessi.no-2022.11-foss-2022a-GCC-11.2.0
+```
+Should print something like
+```
+Switched to branch 'nessi.no-2022.11-foss-2022a-GCC-11.2.0'
+Your branch is up to date with ’NorESSI/nessi.no-2022.11-dev’.
+```
+
+Add the software you want to build by editing `EESSI-pilot-install-software.sh`
+```bash
+vim EESSI-pilot-install-software.sh
+```
+
+The changes are shown by the following command
+```bash
+git diff
+```
+This should print
+```diff
+diff --git a/EESSI-pilot-install-software.sh b/EESSI-pilot-install-software.sh
+index 5d8ab76..26ac9f7 100755
+--- a/EESSI-pilot-install-software.sh
++++ b/EESSI-pilot-install-software.sh
+@@ -459,6 +459,15 @@ echo_green "All set, let's start installing some software in ${EASYBUILD_INSTALL
+ #cat $($EB --last-log)
+ #check_exit_code $exit_code "${ok_msg}" "${fail_msg}"
+
++## install GCC/11.2.0 for foss/2022a
++export GCC_EC="GCC-11.2.0.eb"
++echo ">> Starting slow with ${GCC_EC} ..."
++ok_msg="${GCC_EC} installed, yippy! Off to a good start..."
++fail_msg="Installation of ${GCC_EC} failed!"
++$EB --robot ${GCC_EC}
++check_exit_code $? "${ok_msg}" "${fail_msg}"
+
+ echo ">> Creating/updating Lmod cache..."
+ export LMOD_RC="${EASYBUILD_INSTALLPATH}/.lmod/lmodrc.lua"
+
+```
+
+Add and commit changes 
+```bash
+git commit -am "Adding GCC/11.2.0 to NESSI/2022.11"
+```
+Should print something like
+```
+[nessi.no-2022.11-GCC-11.2.0 7eb8308] Adding GCC/11.2.0 to NESSI/2022.11
+ 1 file changed, 7 insertions(+)
+```
+
+Push changes to your fork (important to not pushing it directly to NorESSI/software-layer)
+```bash
+git push YOUR_GH_ACCOUNT nessi.no-2022.11-GCC-11.2.0
+```
+Should print something like
+```
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (3/3), 567 bytes | 567.00 KiB/s, done.
+Total 3 (delta 2), reused 0 (delta 0)
+remote: Resolving deltas: 100% (2/2), completed with 2 local objects.
+remote:
+remote: Create a pull request for 'nessi.no-2022.11-GCC-11.2.0' on GitHub by visiting:
+remote:      https://github.com/YOUR_GH_ACCOUNT/software-layer/pull/new/nessi.no-2022.11-GCC-11.2.0
+remote:
+To gh-nessi:trz42/software-layer
+ * [new branch]      nessi.no-2022.11-GCC-11.2.0 -> nessi.no-2022.11-GCC-11.2.0
+```
