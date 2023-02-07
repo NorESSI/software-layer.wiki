@@ -184,10 +184,13 @@ To gh-nessi:YOUR_GH_ACCOUNT/software-layer
 ```
 # 5. Create a pull request to branch `nessi.no-2022.11-dev` of the `NorESSI/software-layer` repository
 - Open the link shown by the `git push` command (see above). The image below shows what you need to change.
-- On the page, be careful to change the target of the pull request.
-  - Change repository from `EESSI/software-layer` to `NorESSI/software-layer`.
-  - Change branch from `main` to `nessi.no-2022.11-dev`
-- Add a meaningful title, e.g., "Add GCC/11.2.0 to NESSI/2022.11" or "Add _package/version_ with _toolchain_ to NESSI/2022.11"
-- A short comment might be useful.
+![Opening a pull request. Annotations for information to be changed.](https://github.com/NorESSI/software-layer/wiki/images/open_pull_request_url_annotated.png)
+- (1st highlighted area) On the page, be careful to change the target of the pull request.
+  - Change 'base repository' from `EESSI/software-layer` to `NorESSI/software-layer`.
+  - Change 'base' from `main` to `nessi.no-2022.11-dev`
+- (2nd highlighted area) Add a meaningful title, e.g., "Add GCC/11.2.0 to NESSI/2022.11" or "Add _package/version_ with _toolchain_ to NESSI/2022.11"
+- (3rd highlighted area) A short comment might be useful.
 - It might be good to scroll down and verify that the pull request contains the changes (see `files`).
-- Click `Create pull request`
+- A complete example pull request might look like the screenshot below
+![Opening a pull request. Changed where areas were highlighted.](https://github.com/NorESSI/software-layer/wiki/images/open_pull_request_changed.png)
+- (4th highlighted area) Change to 'Create pull request' and click the button.
