@@ -183,7 +183,7 @@ To gh-nessi:YOUR_GH_ACCOUNT/software-layer
  * [new branch]      nessi.no-2022.11-GCC-11.2.0 -> nessi.no-2022.11-GCC-11.2.0
 ```
 # 5. Create a pull request to branch `nessi.no-2022.11-dev` of the `NorESSI/software-layer` repository
-- Open the link shown by the `git push` command (see above).
+- Open the link shown by the `git push` command (see above). The image below shows what you need to change.
 - On the page, be careful to change the target of the pull request.
   - Change repository from `EESSI/software-layer` to `NorESSI/software-layer`.
   - Change branch from `main` to `nessi.no-2022.11-dev`
