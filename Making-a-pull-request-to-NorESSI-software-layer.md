@@ -1,11 +1,12 @@
 This page describes how to add software to the NESSI/2022.11 software stack. Overall the steps are as follows
 
 1. Set up directory (local git repository) connected to GitHub repositories
-2. Create a new branch in that directory (local git repository) to add a software package
-3. Commit the changes and push it to your fork of the software-layer repository
-4. Create a pull request (PR) to branch `nessi.no-2022.11-dev` of the `NorESSI/software-layer` repository
+2. Create a new branch in that directory (local git repository)
+3. Add a software package to be built
+4. Commit the changes and push it to your fork of the software-layer repository
+5. Create a pull request (PR) to branch `nessi.no-2022.11-dev` of the `NorESSI/software-layer` repository
 
-# Set up directory (local `git` repository)
+# 1. Set up directory (local `git` repository)
 
 We assume that you have forked EESSI/software-layer and followed the steps to [set up SSH-based access to GitHub](https://github.com/NorESSI/software-layer/wiki/Setting-up-SSH-based-access-to-GitHub). In the example, we name our working directory `foss-2022a`. Any name will do. In the commands, replace `YOUR_GH_ACCOUNT` with you actual GitHub account.
 
@@ -71,6 +72,8 @@ From gh-nessi:NorESSI/software-layer
  * [new branch]      nessi.no-2022.11-dev -> NorESSI/nessi.no-2022.11-dev
 ```
 
+# 2. Create a new branch in working directory (local git repository)
+
 Create a new branch for the changes you want to make
 ```bash
 git branch nessi.no-2022.11-foss-2022a-GCC-11.2.0 NorESSI/nessi.no-2022.11-dev
@@ -102,6 +105,8 @@ Should print something like
 * main                                   d7446ab [YOUR_GH_ACCOUNT/main] Merge pull request #215 from trz42/enhancement/single_src_for_defaults
   nessi.no-2022.11-foss-2022a-GCC-11.2.0 32aa711 [NorESSI/nessi.no-2022.11-dev] fix RUN_QUIET setting
 ```
+
+# 3. Add a software package to be built
 
 Checkout the branch you created for your changes
 ```bash
@@ -145,6 +150,8 @@ index 5d8ab76..26ac9f7 100755
 
 ```
 
+# 4. Commit the changes and push it to your fork of the software-layer repository
+
 Add and commit changes 
 ```bash
 git commit -am "Adding GCC/11.2.0 to NESSI/2022.11"
@@ -175,3 +182,12 @@ remote:
 To gh-nessi:trz42/software-layer
  * [new branch]      nessi.no-2022.11-GCC-11.2.0 -> nessi.no-2022.11-GCC-11.2.0
 ```
+# 5. Create a pull request to branch `nessi.no-2022.11-dev` of the `NorESSI/software-layer` repository
+- Open the link shown by the `git push` command (see above).
+- On the page, be careful to change the target of the pull request.
+  - Change repository from `EESSI/software-layer` to `NorESSI/software-layer`.
+  - Change branch from `main` to `nessi.no-2022.11-dev`
+- Add a meaningful title, e.g., "Add GCC/11.2.0 to NESSI/2022.11" or "Add _package/version_ with _toolchain_ to NESSI/2022.11"
+- A short comment might be useful.
+- It might be good to scroll down and verify that the pull request contains the changes (see `files`).
+- Click `Create pull request`
