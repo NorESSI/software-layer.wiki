@@ -12,7 +12,7 @@ We assume that you have forked EESSI/software-layer and followed the steps to [s
 
 Run
 ```bash
-git clone git@gh-nessi:YOUR_GH_ACCOUNT/software-layer foss-2022a
+git clone git@github.com:YOUR_GH_ACCOUNT/software-layer foss-2022a
 ```
 which prints something like
 ```
@@ -31,8 +31,8 @@ git remote -v
 ```
 The second command will print something like
 ```
-origin	git@gh-nessi:YOUR_GH_ACCOUNT/software-layer (fetch)
-origin	git@gh-nessi:YOUR_GH_ACCOUNT/software-layer (push)
+origin	git@github.com:YOUR_GH_ACCOUNT/software-layer (fetch)
+origin	git@github.com:YOUR_GH_ACCOUNT/software-layer (push)
 ```
 
 Change the name of the remote to make more clear that it is your fork (`YOUR_REMOTE` below could be identical to your GitHub account name `YOUR_GH_ACCOUNT`)
@@ -42,7 +42,7 @@ git remote rename origin YOUR_REMOTE
 
 Add a remote for the target repository `NorESSI/software-layer`
 ```bash
-git remote add NorESSI git@gh-nessi:NorESSI/software-layer
+git remote add NorESSI git@github.com:NorESSI/software-layer
 ```
 
 Show all remotes
@@ -51,10 +51,10 @@ git remote -v
 ```
 This should print something like
 ```
-NorESSI	git@gh-nessi:NorESSI/software-layer (fetch)
-NorESSI	git@gh-nessi:NorESSI/software-layer (push)
-YOUR_REMOTE	git@gh-nessi:YOUR_GH_ACCOUNT/software-layer (fetch)
-YOUR_REMOTE	git@gh-nessi:YOUR_GH_ACCOUNT/software-layer (push)
+NorESSI	git@github.com:NorESSI/software-layer (fetch)
+NorESSI	git@github.com:NorESSI/software-layer (push)
+YOUR_REMOTE	git@github.com:YOUR_GH_ACCOUNT/software-layer (fetch)
+YOUR_REMOTE	git@github.com:YOUR_GH_ACCOUNT/software-layer (push)
 ```
 
 Now fetch contents of the NorESSI remote
@@ -67,7 +67,7 @@ remote: Enumerating objects: 3, done.
 remote: Counting objects: 100% (3/3), done.
 remote: Total 3 (delta 2), reused 3 (delta 2), pack-reused 0
 Unpacking objects: 100% (3/3), done.
-From gh-nessi:NorESSI/software-layer
+From github.com:NorESSI/software-layer
  * [new branch]      main                 -> NorESSI/main
  * [new branch]      nessi.no-2022.11-dev -> NorESSI/nessi.no-2022.11-dev
 ```
@@ -179,7 +179,7 @@ remote:
 remote: Create a pull request for 'nessi.no-2022.11-GCC-11.2.0' on GitHub by visiting:
 remote:      https://github.com/YOUR_GH_ACCOUNT/software-layer/pull/new/nessi.no-2022.11-GCC-11.2.0
 remote:
-To gh-nessi:YOUR_GH_ACCOUNT/software-layer
+To github.com:YOUR_GH_ACCOUNT/software-layer
  * [new branch]      nessi.no-2022.11-GCC-11.2.0 -> nessi.no-2022.11-GCC-11.2.0
 ```
 # 5. Create a pull request to branch `nessi.no-2022.11-dev` of the `NorESSI/software-layer` repository
