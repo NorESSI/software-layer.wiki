@@ -149,7 +149,7 @@ Environment set up to use EESSI pilot software stack, have fun!
 [EESSI pilot 2022.11] $
 ```
 ## Building for an EESSI stack
-You need to source `configure_easybuild` of the software-layer repo. To get access to this just run the following commands:
+To set up the environment for building software for (or compatible with) EESSI you need to source `configure_easybuild` of the software-layer repo. This configures EasyBuild. Before you run `configure_easybuild` you need to define `WORKDIR` which is used for temporary data during build procedures. The following commands illustrate an example:
 ```
 eessi_container.sh --repository nessi.no-2022.11 --access rw
 ...
@@ -158,6 +158,8 @@ Singularity> source /cvmfs/pilot.nessi.no/latest/init/bash
 [EESSI pilot 2022.11] $ git clone https://github.com/EESSI/software-layer
 ...
 [EESSI pilot 2022.11] $ cd software-layer
+[EESSI pilot 2022.11] $ export WORKDIR=/tmp/workdir
+[EESSI pilot 2022.11] $ mkdir -p ${WORKDIR}
 [EESSI pilot 2022.11] $ source configure_easybuild
 [EESSI pilot 2022.11] $ module load EasyBuild
 [EESSI pilot 2022.11] $ eb --show-config
