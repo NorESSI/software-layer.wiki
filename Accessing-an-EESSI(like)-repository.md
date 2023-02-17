@@ -42,13 +42,10 @@ usage: $HOME/software-layer/eessi_container.sh [OPTIONS] [SCRIPT]
                           when a directory is provided, the format of the
                           tarball's name will be {REPO_ID}-{TIMESTAMP}.tgz
                           [default: not set]
+  -v | --verbose        - display more information [default: false]
+
 
  If value for --mode is 'run', the SCRIPT provided is executed.
-
- FEATURES/OPTIONS to be implemented:
-  -d | --dry-run           -  run script except for executing the container,
-                              print information about setup [default: false]
-  -i | --info              -  display configured repositories [default: false]
 ```
 
 ## Simple run (get access to EESSI pilot, read-only mode)
