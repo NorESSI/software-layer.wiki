@@ -9,11 +9,8 @@
 ## Get the script
 
 ```
-git clone https://github.com/EESSI/software-layer.git PR216
-export PATH="${PATH}:${PWD}/PR216" # possibly add it to your shell startup script
-cd PR216
-git fetch origin pull/216/head:PR216
-git checkout PR216
+git clone https://github.com/EESSI/software-layer.git
+export PATH="${PATH}:${PWD}/software-layer" # possibly add it to your shell startup script
 ```
 
 ## Simple run (`--help`)
@@ -22,7 +19,7 @@ eessi_container.sh --help
 ```
 produces output
 ```
-usage: /home/thomarob/PR216/eessi_container.sh [OPTIONS] [SCRIPT]
+usage: $HOME/software-layer/eessi_container.sh [OPTIONS] [SCRIPT]
  OPTIONS:
   -a | --access {ro,rw} - ro (read-only), rw (read & write) [default: ro]
   -c | --container IMG  - image file or URL defining the container to use
@@ -123,7 +120,7 @@ Place the file `repos.cfg` in the same directory as `eessi_container.sh`. An exa
 [nessi.no-2022.11]
 repo_name = pilot.nessi.no
 repo_version = 2022.11
-config_bundle = FULL_PATH_TO_PR216/nessi.no-2022.11-cfg_files.tgz
+config_bundle = FULL_PATH_TO_SOFTWARE_LAYER/nessi.no-2022.11-cfg_files.tgz
 config_map = { "nessi.no/pilot.nessi.no.pub":"/etc/cvmfs/keys/nessi.no/pilot.nessi.no.pub", "default.local":"/etc/cvmfs/default.local", "nessi.no.conf":"/etc/cvmfs/domain.d/nessi.no.conf"}
 container = docker://ghcr.io/eessi/build-node:debian10
 ```
