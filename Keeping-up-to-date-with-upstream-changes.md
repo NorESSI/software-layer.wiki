@@ -192,6 +192,15 @@ which opens an editor with a prepared commit subject. You can add a note about h
 
 Next you can run `git status` or `git branch -vv` to check the status of your branch. You should see some indication that your local branch is ahead of the remote.
 
+The output of `git status` could be something like
+```
+On branch nessi.no-2022.11-GROMACS-2020.1-GCC-9.3.0
+Your branch is ahead of 'NorESSI/nessi.no-2022.11-dev' by 2 commits.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+```
+
 ***Note, you need to be careful with the next step. Particularly, just following guidance from the output of the command `git push`, may mess up your repository.***
 
 The last step for updating the pull request on GitHub is to push the changes. First, run
