@@ -3,7 +3,7 @@ Welcome to the software-layer troubleshooting wiki of the NorESSI organisation!
 Useful Hints : 
    *  Having problems while making a pull request to NorESSI software layer? make sure to follow [[https://github.com/NorESSI/software-layer/wiki/Making-a-pull-request-to-NorESSI-software-layer][Making a pull request to NorESSI software layer]] 
    *  Whenever some software got added to the CernVM-FS repository and the accompanying pull request got merged into NorESSI/nessi.no-2022.11-   dev local clones and other unmerged pull requests need to be updated. [[https://github.com/NorESSI/software-layer/wiki/Keeping-up-to-date-with-upstream-changes][Keeping up to date with upstream changes]] 
-   *  When building using the bot fails, an interactive troubleshooting session can be initiated following [[https://github.com/NorESSI/software-layer/wiki/Accessing-an-EESSI(like)-repository][Initiate an interactive session]] 
+   *  If building software using the bot fails, an interactive troubleshooting session can be initiated following [[https://github.com/NorESSI/software-layer/wiki/Accessing-an-EESSI(like)-repository][Initiate an interactive session]] 
          - When running an interactive session, be aware of the filesystem size ex:(/tmp)
          - To avoid any unexpected outcome, make sure previously used EB repositories are clean    
 
