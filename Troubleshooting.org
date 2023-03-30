@@ -8,6 +8,31 @@ Useful Hints :
          - To avoid any unexpected outcome, make sure previously used EB repositories are clean    
 
 
+* =Known cases=
+   1. Checksum verification failures
+         
+        *Problem description* : 
+         
+         =FAILED: Installation ended unsuccessfully...Checksum verification failed= while building : [[https://github.com/NorESSI   /software-layer/pull/90][PR#90]]
+
+          *Resolving The Problem* : 
+         
+          Check for any PRs targeting the referenced package/dependency being built : [[https://github.com/easybuilders/easybuild-easyconfigs/pull/17357][source URL for ELPA (due to switch to new domain) PR#17357]]
+     
+   2. HttpError: API rate limit exceeded for installation
+
+        *Problem description* : 
+        
+         =Unexpected error fetching GitHub release...API rate limit exceeded=
+
+         *Work around* :
+
+         Wait until API rate limit is reset and try again.
+
+
+   
+       
+
 
 
 
