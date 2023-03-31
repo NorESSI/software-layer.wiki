@@ -6,3 +6,4 @@ Useful links
 - [Setting up SSH-based access](https://github.com/NorESSI/software-layer/wiki/Setting-up-SSH-based-access-to-GitHub)
 - [Making a pull request to the software-layer](https://github.com/NorESSI/software-layer/wiki/Making-a-pull-request-to-NorESSI-software-layer)
 - [Keeping up to date with upstream changes](https://github.com/NorESSI/software-layer/wiki/Keeping-up-to-date-with-upstream-changes)
+- [When things go wrong ...](https://github.com/NorESSI/software-layer/wiki/Troubleshooting)
