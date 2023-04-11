@@ -43,7 +43,7 @@ Useful Hints :
 
       Reconfigure the environment settings/skip the test and run the appropriate tests after building
   
- 4. When running eessi_container.sh and trying to build software : 
+   4. When running eessi_container.sh and trying to build software : 
 
       *Problem description* : 
       
