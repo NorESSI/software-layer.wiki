@@ -42,6 +42,16 @@ Useful Hints :
       *Work around* :
 
       Reconfigure the environment settings/skip the test and run the appropriate tests after building
+  
+ 4. When running eessi_container.sh and trying to build software : 
+
+      *Problem description* : 
+      
+      One or more OS dependencies were not found: [('openssl-devel', 'libssl-dev', 'libopenssl-devel')]
+      
+      *Resolving The Problem* : 
+
+      Source the configure_easybuild script to set the appropriate easybuild configuration
 
   
 
