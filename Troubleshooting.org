@@ -43,7 +43,7 @@ Useful Hints :
 
       Reconfigure the environment settings/skip the test and run the appropriate tests after building
   
-4. When running eessi_container.sh and trying to build software : 
+4. Missing dependency when running eessi_container.sh and trying to build software : 
 
  *Problem description* : 
       
@@ -52,6 +52,16 @@ Useful Hints :
  *Resolving The Problem* : 
 
       Source the configure_easybuild script to set the appropriate easybuild configuration
+
+5. PAM was not found while trying to build software : 
+
+ *Problem description* : 
+      
+      =CMake Error at cmake/modules/FindPAM.cmake:72 (message):PAM was not found=
+      
+ *Resolving The Problem* : 
+
+      TBD(related to compat layer)
 
   
 
