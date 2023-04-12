@@ -9,47 +9,47 @@ Useful Hints :
 
 
 * =Known cases=
-   1. Checksum verification failures following the successful fetching of the source file
+1. Checksum verification failures following the successful fetching of the source file
          
-        *Problem description* : 
+ *Problem description* : 
          
          =FAILED: Installation ended unsuccessfully...Checksum verification failed= while building : [[https://github.com/NorESSI   /software-layer/pull/90][PR#90]]
 
-         *Work around* :
+ *Work around* :
 
          Remove =Autotools from EASYBUILD_FILTER_DEPS in the easyconfig file= 
 
-         *Resolving The Problem* : 
+ *Resolving The Problem* : 
          
           Check for any PRs targeting the referenced package/dependency being built : [[https://github.com/easybuilders/easybuild-easyconfigs/pull/17357][source URL for ELPA (due to switch to new domain) PR#17357]]
      
-   2. HttpError: API rate limit exceeded for installation
+2. HttpError: API rate limit exceeded for installation
 
-        *Problem description* : 
+ *Problem description* : 
         
          =Unexpected error fetching GitHub release...API rate limit exceeded=
 
-         *Work around* :
+ *Work around* :
 
          Wait until API rate limit is reset and try again
 
-   3. Easyconfig fails during iptest on some environments
+3. Easyconfig fails during iptest on some environments
 
-      *Problem description* : 
+ *Problem description* : 
       
       =IPython install fails: Sanity check failed: sanity check command iptest exited with code 1 due to broken X11 forwarding=
       
-      *Work around* :
+ *Work around* :
 
       Reconfigure the environment settings/skip the test and run the appropriate tests after building
   
-   4. When running eessi_container.sh and trying to build software : 
+4. When running eessi_container.sh and trying to build software : 
 
-      *Problem description* : 
+ *Problem description* : 
       
-      One or more OS dependencies were not found: [('openssl-devel', 'libssl-dev', 'libopenssl-devel')]
+      =One or more OS dependencies were not found: [('openssl-devel', 'libssl-dev', 'libopenssl-devel')]=
       
-      *Resolving The Problem* : 
+ *Resolving The Problem* : 
 
       Source the configure_easybuild script to set the appropriate easybuild configuration
 
